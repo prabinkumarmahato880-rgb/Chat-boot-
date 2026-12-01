@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account, preferences, subscription plan, and status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "plan": { "type": "string", "enum": ["free", "premium"] },
+        "status": { "type": "string", "enum": ["active", "blocked"] },
+        "preferredLanguage": { "type": "string", "enum": ["auto", "en", "ne"] },
+        "preferredVoice": { "type": "string", "enum": ["Female", "Male"] },
+        "dailyUsageCount": { "type": "integer" },
+        "lastActiveDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "role",
+        "plan",
+        "status",
+        "preferredLanguage",
+        "preferredVoice",
+        "dailyUsageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "User AI chat or math conversation session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "mode": { "type": "string", "enum": ["chat", "human_talk", "math", "guide"] },
+        "language": { "type": "string", "enum": ["auto", "en", "ne"] },
+        "lastMessagePreview": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "mode",
+        "language",
+        "lastMessagePreview",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message turn inside a user conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string" },
+        "hasImage": { "type": "boolean" },
+        "rating": { "type": "integer" },
+        "thoughtSummary": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "searchSources": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "role",
+        "text",
+        "hasImage",
+        "rating",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedImage": {
+      "title": "SavedImage",
+      "description": "AI generated or edited image record saved to user gallery.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "prompt": { "type": "string" },
+        "style": { "type": "string" },
+        "quality": { "type": "string" },
+        "aspectRatio": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "localPath": { "type": "string" },
+        "thumbnailBase64": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId",
+        "prompt",
+        "style",
+        "quality",
+        "aspectRatio",
+        "modelUsed",
+        "localPath",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Admin-controlled global feature flags, model selection, limits, and announcements.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "chatEnabled": { "type": "boolean" },
+        "voiceEnabled": { "type": "boolean" },
+        "imageGenEnabled": { "type": "boolean" },
+        "mathSolverEnabled": { "type": "boolean" },
+        "searchGroundingEnabled": { "type": "boolean" },
+        "highThinkingEnabled": { "type": "boolean" },
+        "defaultChatModel": { "type": "string" },
+        "defaultImageModel": { "type": "string" },
+        "freeDailyLimit": { "type": "integer" },
+        "premiumDailyLimit": { "type": "integer" },
+        "announcementTitle": { "type": "string" },
+        "announcementBody": { "type": "string" },
+        "announcementActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "maintenanceMode",
+        "chatEnabled",
+        "voiceEnabled",
+        "imageGenEnabled",
+        "mathSolverEnabled",
+        "searchGroundingEnabled",
+        "highThinkingEnabled",
+        "defaultChatModel",
+        "defaultImageModel",
+        "freeDailyLimit",
+        "premiumDailyLimit",
+        "announcementTitle",
+        "announcementBody",
+        "announcementActive",
+        "updatedAt"
+      ]
+    },
+    "SystemLog": {
+      "title": "SystemLog",
+      "description": "Error logs and user feedback submissions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["ai_error", "firestore_error", "feedback"] },
+        "message": { "type": "string" },
+        "rating": { "type": "integer" },
+        "screen": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "category", "message", "rating", "createdAt"]
+    },
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Authorized administrator registry entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Must be FieldValue.serverTimestamp()" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and account settings"
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "User chat and math conversations"
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages within a conversation"
+    },
+    "/users/{userId}/generated_images/{imageId}": {
+      "schema": { "$ref": "#/entities/SavedImage" },
+      "description": "User's saved generated AI images"
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global application settings and feature flags managed by Admin"
+    },
+    "/error_logs/{logId}": {
+      "schema": { "$ref": "#/entities/SystemLog" },
+      "description": "Error telemetry and user feedback logs"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Authorized admin UID registry"
+    }
+  }
+}

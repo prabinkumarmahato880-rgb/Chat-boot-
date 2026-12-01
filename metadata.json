@@ -1,0 +1,6 @@
+{
+  "name": "SmartAI Assistant",
+  "description": "Bilingual Nepali and English AI assistant with real-time chat, voice conversations, image generation, step-by-step math solving, and admin controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
